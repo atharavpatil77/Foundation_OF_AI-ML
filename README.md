@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kirana Demand Intelligence
 
 A manager-friendly daily sales forecasting application built around the provided Store Item Demand dataset. It combines exploratory trends, leakage-aware model evaluation, recursive forecasts, and an exportable reorder sheet.
@@ -85,3 +86,6 @@ Open <http://localhost:8501>. The `Dataset/` folder is included in the image. Fo
 ```bash
 python -m unittest discover -s tests -v
 ```
+=======
+# Foundation_OF_AI-ML
+>>>>>>> d7c04036dd10ab29d245e01460a1128712991bd8
