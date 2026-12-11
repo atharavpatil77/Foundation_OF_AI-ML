@@ -267,7 +267,7 @@ elif page == "Model lab":
     feature_rows = max(0, len(train) - train["store"].nunique() * train["item"].nunique() * 28)
     st.markdown(
         f'<div class="note">Feature engineering keeps the complete history ({len(train):,} rows); '
-        f"the comparison defaults to a 25,000-row sample for faster local and cloud runs. "
+        f"the comparison defaults to a 10,000-row sample for faster local and cloud runs. "
         f"About {feature_rows:,} rows remain after the 28-day lag warm-up.</div>",
         unsafe_allow_html=True,
     )
@@ -277,16 +277,19 @@ elif page == "Model lab":
     )
     max_train_rows = controls[1].select_slider(
         "Max training rows",
-        options=[25_000, 50_000, 100_000, 200_000, 300_000, 450_000],
-        value=25_000,
+        options=[10_000, 25_000, 50_000, 100_000, 200_000, 300_000, 450_000],
+        value=10_000,
     )
     run_comparison = controls[2].button(
         "Run model comparison", type="primary", width="stretch"
     )
     if run_comparison:
+        st.session_state.pop("evaluation", None)
+        st.session_state.pop("evaluation_key", None)
         try:
             with st.spinner(
-                f"Training three forecasting models on up to {max_train_rows:,} sampled rows…"
+                f"Data is ready. Scoring the baseline and training three models on up to "
+                f"{max_train_rows:,} sampled rows…"
             ):
                 result = cached_evaluation(holdout_days, max_train_rows)
                 st.session_state["evaluation"] = result
