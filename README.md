@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Kirana Demand Intelligence
 
 A manager-friendly daily sales forecasting application built around the provided Store Item Demand dataset. It combines exploratory trends, leakage-aware model evaluation, recursive forecasts, and an exportable reorder sheet.
@@ -65,10 +64,13 @@ The script forecasts seven days after the final date in `train.csv`. Keep the jo
 
 ## Deploy on Streamlit Community Cloud
 
-1. Push this project to a GitHub repository, including `app.py`, `forecasting.py`, `requirements.txt`, and the three files under `Dataset/`.
-2. In Streamlit Community Cloud, create an app from the repository and set the main file to `app.py`.
-3. Deploy. The platform installs `requirements.txt`; the app reads data relative to its own directory.
-4. Model artifacts written by a hosted app live on its temporary filesystem. Download the artifact if it must be retained; do not rely on local writes surviving a redeploy or restart.
+1. Push this project to GitHub, including `app.py`, `forecasting.py`, `requirements.txt`, `packages.txt`, `.streamlit/config.toml`, and the three files under `Dataset/`.
+2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and select **Create app**.
+3. Choose this repository, the `main` branch, and `app.py` as the main file path.
+4. In **Advanced settings**, choose Python 3.12, then deploy. Community Cloud installs Python dependencies from `requirements.txt` and Linux packages from `packages.txt`.
+5. Once the app is running, open its provided URL. Future pushes to `main` trigger a redeploy.
+
+The overview and dataset audit are available without fitting a model. Model comparison and store forecasts train models when requested. Model artifacts written by a hosted app live on its temporary filesystem; download an artifact if it must be retained, and do not rely on local writes surviving a redeploy or restart.
 
 ## Deploy with Docker
 
@@ -86,6 +88,3 @@ Open <http://localhost:8501>. The `Dataset/` folder is included in the image. Fo
 ```bash
 python -m unittest discover -s tests -v
 ```
-=======
-# Foundation_OF_AI-ML
->>>>>>> d7c04036dd10ab29d245e01460a1128712991bd8
