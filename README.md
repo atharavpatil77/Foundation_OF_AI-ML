@@ -67,7 +67,7 @@ The script forecasts seven days after the final date in `train.csv`. Keep the jo
 1. Push this project to GitHub, including `app.py`, `forecasting.py`, `requirements.txt`, `packages.txt`, `.streamlit/config.toml`, and the three files under `Dataset/`.
 2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and select **Create app**.
 3. Choose this repository, the `main` branch, and `app.py` as the main file path.
-4. In **Advanced settings**, choose Python 3.12, then deploy. Community Cloud installs Python dependencies from `requirements.txt` and Linux packages from `packages.txt`.
+4. In **Advanced settings**, choose Python 3.12, then deploy. Community Cloud installs Python dependencies from `requirements.txt` and Linux packages from `packages.txt`. Linux deployments use CPU-only XGBoost to avoid installing unused GPU libraries.
 5. Once the app is running, open its provided URL. Future pushes to `main` trigger a redeploy.
 
 The overview and dataset audit are available without fitting a model. Model comparison and store forecasts train models when requested. Model artifacts written by a hosted app live on its temporary filesystem; download an artifact if it must be retained, and do not rely on local writes surviving a redeploy or restart.

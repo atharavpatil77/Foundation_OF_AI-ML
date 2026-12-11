@@ -2,7 +2,8 @@ streamlit>=1.49,<2
 pandas>=2.2,<4
 numpy>=1.26,<3
 scikit-learn>=1.5,<2
-xgboost>=2.1,<4
+xgboost-cpu>=3.4,<4; platform_system == "Linux" and python_version >= "3.12"
+xgboost>=2.1,<4; platform_system != "Linux" or python_version < "3.12"
 holidays>=0.60,<1
 joblib>=1.4,<2
 plotly>=5.24,<7
