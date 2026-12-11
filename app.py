@@ -102,7 +102,7 @@ def workspace_features():
     return build_features(train)
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_data(show_spinner=False)
 def cached_evaluation(holdout_days: int, max_train_rows: int):
     return evaluate_models(workspace_features(), holdout_days, max_train_rows)
 
@@ -267,7 +267,7 @@ elif page == "Model lab":
     feature_rows = max(0, len(train) - train["store"].nunique() * train["item"].nunique() * 28)
     st.markdown(
         f'<div class="note">Feature engineering keeps the complete history ({len(train):,} rows); '
-        f"the default model fit samples up to 100,000 rows for faster local and cloud runs. "
+        f"the comparison defaults to a 25,000-row sample for faster local and cloud runs. "
         f"About {feature_rows:,} rows remain after the 28-day lag warm-up.</div>",
         unsafe_allow_html=True,
     )
@@ -276,14 +276,18 @@ elif page == "Model lab":
         "Time holdout (days)", options=[30, 60, 90, 120], value=90
     )
     max_train_rows = controls[1].select_slider(
-        "Max training rows", options=[100_000, 200_000, 300_000, 450_000], value=100_000
+        "Max training rows",
+        options=[25_000, 50_000, 100_000, 200_000, 300_000, 450_000],
+        value=25_000,
     )
     run_comparison = controls[2].button(
         "Run model comparison", type="primary", width="stretch"
     )
     if run_comparison:
         try:
-            with st.spinner("Training baseline and three forecasting models…"):
+            with st.spinner(
+                f"Training three forecasting models on up to {max_train_rows:,} sampled rows…"
+            ):
                 result = cached_evaluation(holdout_days, max_train_rows)
                 st.session_state["evaluation"] = result
                 st.session_state["evaluation_key"] = (holdout_days, max_train_rows)
@@ -293,7 +297,7 @@ elif page == "Model lab":
     if "evaluation" not in st.session_state:
         st.info("Run the comparison to see holdout metrics, feature importance, and a final model export.")
     else:
-        metrics, fitted_models, importance, cutoff = st.session_state["evaluation"]
+        metrics, importance, cutoff = st.session_state["evaluation"]
         st.caption(
             f"Validation starts **{cutoff.date()}** and ends **{train['date'].max().date()}**. "
             "Same-week-last-week forecasts use the observed value from seven days earlier."

@@ -27,7 +27,7 @@ The source contains no holiday/event, price, promotion, inventory, stock-out, or
 
 Lag and rolling features are shifted by one day within each store/item series. The validation window is the most recent configured number of days (90 by default); training never includes validation rows. Evaluation is rolling one-day-ahead: each validation day's lags use only sales observed before that day. Future multi-day forecasts are recursive, so a forecast is used as the next day's lag instead of reading future test sales.
 
-For responsive local/cloud runs, model fits use up to 100,000 randomly sampled rows by default. The full training data is used for feature history, validation, and forecasting; the training-row cap can be changed in the app.
+For responsive local/cloud runs, model comparisons default to a 25,000-row training sample. The store planner defaults to 100,000 rows. The full training data is used for feature history, validation, and forecasting; both training-row caps can be changed in the app.
 
 ## Run locally
 

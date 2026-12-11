@@ -210,7 +210,7 @@ def _importance_frame(estimator: Pipeline) -> pd.DataFrame:
 
 def evaluate_models(
     features: pd.DataFrame, holdout_days: int = 90, max_train_rows: int | None = 100_000
-) -> tuple[pd.DataFrame, dict[str, Pipeline], pd.DataFrame, pd.Timestamp]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Timestamp]:
     """Compare the lag-7 baseline and three regressors on a chronological holdout."""
     training, validation, cutoff = temporal_split(features, holdout_days)
     train_sample = _sample_training_rows(training, max_train_rows)
@@ -224,29 +224,28 @@ def evaluate_models(
             "Training rows": len(training),
         }
     ]
-    fitted: dict[str, Pipeline] = {}
+    best_rmse = float("inf")
+    importance = pd.DataFrame(columns=["feature", "importance"])
     for model_name in MODEL_NAMES:
         estimator = _build_estimator(model_name)
         estimator.fit(train_sample[FEATURES], train_sample[TARGET])
         predictions = np.maximum(0, estimator.predict(validation[FEATURES]))
+        rmse = float(np.sqrt(mean_squared_error(actual, predictions)))
         metric_rows.append(
             {
                 "Model": model_name,
-                "RMSE": float(np.sqrt(mean_squared_error(actual, predictions))),
+                "RMSE": rmse,
                 "MAE": float(mean_absolute_error(actual, predictions)),
                 "Training rows": len(train_sample),
             }
         )
-        fitted[model_name] = estimator
+        if rmse < best_rmse:
+            best_rmse = rmse
+            importance = _importance_frame(estimator)
+        del estimator, predictions
 
     metrics = pd.DataFrame(metric_rows).sort_values("RMSE").reset_index(drop=True)
-    best_model_name = (
-        metrics.loc[metrics["Model"].isin(MODEL_NAMES)]
-        .sort_values("RMSE")
-        .iloc[0]["Model"]
-    )
-    importance = _importance_frame(fitted[best_model_name])
-    return metrics, fitted, importance, cutoff
+    return metrics, importance, cutoff
 
 
 def fit_final_model(
